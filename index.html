@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Mentirinha</title>
+<meta name="description" content="Sua tela inicial de mentirinha. Apps fake, satisfação de verdade. Tudo paródia, nada é real.">
+<meta name="theme-color" content="#0B0B14">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-notch"></div>
+
+  <!-- ===================== HOME SCREEN ===================== -->
+  <section class="screen active" id="home-screen">
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="clock" id="clock">21:42</span>
+        <span class="disclaimer-pill" id="disclaimer-trigger" style="margin-left: 8px;">paródia</span>
+      </div>
+      <div class="status-right">
+        <span>📶</span>
+        <span>🛜</span>
+        <span>🔋</span>
+      </div>
+    </div>
+
+    <div class="wallpaper-glow" aria-hidden="true"></div>
+
+    <!-- Header removido para simular iOS -->
+
+    <div class="app-grid">
+      <button class="app-icon" data-app="delivery" style="--icon-a:#FF8B5E;--icon-b:#FF5E62;">
+        <span class="icon-glyph">🛵</span>
+        <span class="icon-label">QuaseChega</span>
+      </button>
+      <button class="app-icon" data-app="market" style="--icon-a:#8C7AE6;--icon-b:#5B4FCF;">
+        <span class="icon-glyph">🛒</span>
+        <span class="icon-label">Shopping</span>
+      </button>
+      <button class="app-icon disabled" data-real="true">
+        <span class="icon-glyph" style="background: linear-gradient(145deg, #A8A8A8, #787878);">📷</span>
+        <span class="icon-label">Câmera</span>
+      </button>
+      <button class="app-icon disabled">
+        <span class="icon-glyph" style="background: linear-gradient(145deg, #4A90E2, #007AFF);">🌤️</span>
+        <span class="icon-label">Tempo</span>
+      </button>
+      <button class="app-icon disabled">
+        <span class="icon-glyph" style="background: linear-gradient(145deg, #F5A623, #FF9500);">🗒️</span>
+        <span class="icon-label">Notas</span>
+      </button>
+      <button class="app-icon disabled">
+        <span class="icon-glyph" style="background: linear-gradient(145deg, #E24A4A, #FF3B30);">🐷</span>
+        <span class="icon-label">Carteira</span>
+      </button>
+      <button class="app-icon disabled">
+        <span class="icon-glyph" style="background: linear-gradient(145deg, #8B572A, #8E8E93);">⚙️</span>
+        <span class="icon-label">Ajustes</span>
+      </button>
+    </div>
+
+    <div class="widget-card">
+      <div class="widget-head">
+        <span class="widget-eyebrow">resumo do dia</span>
+        <span class="widget-dot"></span>
+      </div>
+      <div class="widget-rows">
+        <div class="widget-row"><span>tempo fingindo comprar</span><strong>14 min</strong></div>
+        <div class="widget-row"><span>matches perdidos</span><strong id="widget-matches">0</strong></div>
+        <div class="widget-row"><span>dinheiro gasto de verdade</span><strong>R$ 0,00</strong></div>
+        <div class="widget-row"><span>seu saldo atual (fake)</span><strong id="valor-saldo-fake">R$ 0,00</strong></div>
+      </div>
+    </div>
+
+    <div class="dock-container">
+      <button class="app-icon disabled" data-real="true">
+        <span class="icon-glyph" style="background: linear-gradient(145deg, #34C759, #28A745);">📞</span>
+      </button>
+      <button class="app-icon" data-app="feed" style="--icon-a:#36D1C4;--icon-b:#1A8F9C;">
+        <span class="icon-glyph">📱</span>
+      </button>
+      <button class="app-icon" data-app="date" style="--icon-a:#FF6FA5;--icon-b:#C13C7B;">
+        <span class="icon-glyph">💘</span>
+      </button>
+      <button class="app-icon" data-app="chat" style="--icon-a:#FFD56B;--icon-b:#F2A93B;">
+        <span class="icon-glyph">💬</span>
+      </button>
+    </div>
+
+    <div class="home-indicator-container">
+      <div class="home-indicator"></div>
+    </div>
+  </section>
+
+  <!-- ===================== APP: DELIVERY ===================== -->
+  <section class="screen app-screen" id="app-delivery" data-title="QuaseChega">
+    <div class="app-topbar">
+      <button class="back-btn" data-back>←</button>
+      <span class="app-topbar-title">QuaseChega</span>
+      <span class="cart-pill" id="delivery-cart-pill">0</span>
+    </div>
+    <div class="app-body" id="delivery-list-view">
+      <p class="app-subtitle">a fome é real. a entrega não.</p>
+      <div class="list" id="delivery-list"></div>
+    </div>
+    <div class="app-body hidden" id="delivery-track-view">
+      <div class="tracking-map">
+        <div class="track-path"></div>
+        <div class="track-dot" id="track-dot"></div>
+        <div class="track-pin track-pin-start">🏠</div>
+        <div class="track-pin track-pin-end">🛵</div>
+      </div>
+      <p class="tracking-eta">chega em <strong id="eta-time">12</strong> min</p>
+      <p class="tracking-msg" id="tracking-msg">o entregador tá quase saindo, relaxa</p>
+      <button class="primary-btn hidden" id="delivery-reset-btn">pedir de novo (de mentirinha)</button>
+    </div>
+    <button class="checkout-bar hidden" id="delivery-checkout-bar">fazer pedido fake →</button>
+  </section>
+
+  <!-- ===================== APP: MARKETPLACE ===================== -->
+  <section class="screen app-screen" id="app-market" data-title="Carrinho Cheio">
+    <div class="app-topbar">
+      <button class="back-btn" data-back>←</button>
+      <span class="app-topbar-title">Carrinho Cheio</span>
+      <span class="cart-pill" id="market-cart-pill">0</span>
+    </div>
+    <div class="app-body" id="market-grid-view">
+      <p class="app-subtitle">adiciona à vontade. ninguém vai cobrar.</p>
+      <div class="product-grid" id="market-grid"></div>
+    </div>
+    <div class="app-body hidden" id="market-checkout-view">
+      <div class="checkout-spinner" id="market-spinner"></div>
+      <p class="tracking-msg" id="market-status">processando pagamento de mentirinha...</p>
+      <button class="primary-btn hidden" id="market-reset-btn">esvaziar carrinho</button>
+    </div>
+    <button class="checkout-bar hidden" id="market-checkout-bar">finalizar compra fake →</button>
+  </section>
+
+  <!-- ===================== APP: FEED ===================== -->
+  <section class="screen app-screen" id="app-feed" data-title="Rolagem Infinita">
+    <div class="app-topbar">
+      <button class="back-btn" data-back>←</button>
+      <span class="app-topbar-title">Rolagem Infinita</span>
+    </div>
+    <div class="app-body feed-body" id="feed-body">
+      <p class="app-subtitle">não tem fim. esse é o ponto.</p>
+      <div class="feed-list" id="feed-list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== APP: DATE/SWIPE ===================== -->
+  <section class="screen app-screen" id="app-date" data-title="Quase Match">
+    <div class="app-topbar">
+      <button class="back-btn" data-back>←</button>
+      <span class="app-topbar-title">Quase Match</span>
+      <span class="cart-pill" id="date-counter">0 perdidos</span>
+    </div>
+    <div class="app-body swipe-body">
+      <p class="app-subtitle">o match é de verdade. a sorte, não.</p>
+      <div class="swipe-stack" id="swipe-stack"></div>
+      <div class="swipe-actions">
+        <button class="swipe-btn pass" id="swipe-pass">✕</button>
+        <button class="swipe-btn like" id="swipe-like">♥</button>
+      </div>
+    </div>
+    <div class="match-overlay hidden" id="match-overlay">
+      <p class="match-title">deu match! 🎉</p>
+      <p class="match-sub" id="match-sub-msg">...</p>
+    </div>
+  </section>
+
+  <!-- ===================== APP: CHAT ===================== -->
+  <section class="screen app-screen" id="app-chat" data-title="Tá Digitando">
+    <div class="app-topbar">
+      <button class="back-btn" data-back>←</button>
+      <span class="app-topbar-title">Crush 💭</span>
+    </div>
+    <div class="app-body chat-body">
+      <div class="chat-thread" id="chat-thread"></div>
+      <div class="typing-indicator hidden" id="typing-indicator">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <form class="chat-input-row" id="chat-form">
+      <input type="text" id="chat-input" placeholder="manda algo, ela(e) vai ver" autocomplete="off">
+      <button type="submit">➤</button>
+    </form>
+  </section>
+
+</div>
+
+<div class="parody-modal hidden" id="parody-modal">
+  <div class="parody-box">
+    <h2>isso é paródia 🎭</h2>
+    <p>todo conteúdo do De Mentirinha é fictício e satírico. nenhum app aqui processa pedidos, pagamentos, mensagens ou dados reais — e nenhuma marca real está sendo representada. é só pra rir e descansar a cabeça por 2 minutos.</p>
+    <button class="primary-btn" id="parody-close">entendi, quero fingir</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
